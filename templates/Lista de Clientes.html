@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Clientes</title>
+</head>
+
+<body>
+
+<h1>Clientes</h1>
+
+<a href="/">Voltar</a>
+
+<hr>
+
+{% for cliente, servicos in clientes.items() %}
+
+<h2>{{cliente}}</h2>
+
+<a href="/deletar_cliente/{{cliente}}">
+Deletar Cliente
+</a>
+
+<br>
+
+<a href="/adicionar_servico/{{cliente}}">
+Adicionar Serviço
+</a>
+
+<ul>
+
+{% for s in servicos %}
+
+<li>
+
+Serviço: {{s.servico}} |
+Preço: {{s.preco}} |
+Status: {{s.status}}
+
+<a href="/editar_servico/{{cliente}}/{{loop.index0}}">
+Editar
+</a>
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+<hr>
+
+{% endfor %}
+
+</body>
+</html>
